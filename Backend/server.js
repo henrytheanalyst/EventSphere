@@ -5,6 +5,10 @@ import pool from "./db.js";
 import dotenv from 'dotenv';
 dotenv.config();
 
+
+import AuthRoutes from './Routes/authRoutes.js';
+
+
 const app=express();
 app.use(express.json());
 app.use(express.urlencoded({extended:true}));
@@ -26,6 +30,8 @@ app.get('/test',async(req,res)=>{
         
     }
 })
+
+app.use('/eventsphere/api',AuthRoutes)
 
 const port=Number(process.env.PORT || 3000);
 app.listen(port,()=>{
