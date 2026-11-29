@@ -25,7 +25,7 @@ app.get('/test',async(req,res)=>{
     } catch (error) {
         console.error(error);
        return res.status(500).json({
-        message:`Connection failed in `,error
+        message:"Connection failed in"
        })
         
     }
