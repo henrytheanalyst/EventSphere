@@ -7,6 +7,7 @@ dotenv.config();
 
 
 import AuthRoutes from './Routes/authRoutes.js';
+import EventRoutes from './Routes/eventRoutes.js'
 
 
 const app=express();
@@ -31,7 +32,8 @@ app.get('/test',async(req,res)=>{
     }
 })
 
-app.use('/eventsphere/api',AuthRoutes)
+app.use('/eventsphere/api',AuthRoutes);
+app.use('/eventsphere/api',EventRoutes)
 
 const port=Number(process.env.PORT || 3000);
 app.listen(port,()=>{
