@@ -54,3 +54,34 @@ export const createEvent=async (req,res) => {
         
     }
 }
+
+
+export const getEvents=async(req,res)=>{
+    try {
+        const result=await pool.query(
+            `
+                    SELECT 
+                    e.event_title,
+                    e.description,
+                    e.location,
+                    e.capacity,
+                    e.event_date,
+                    u.full_name AS Organiser
+                    FROM users u
+                    JOIN events e
+                    ON e.organiser_id =u.id
+            
+            `
+        );
+        return res.status(200).json({
+            message:"Events fetched successfuly",
+            data:result.rows
+        })
+    } catch (error) {
+        console.error(error);
+        return  res.status(500).json({
+            message:"Error encountered in getting events"
+        })
+        
+    }
+}
