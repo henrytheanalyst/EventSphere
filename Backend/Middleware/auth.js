@@ -19,3 +19,14 @@ export const authenticate = (req,res,next)=>{
         
     }
 }
+
+
+export const authorizeOrganiser=(req,res,next)=>{
+        if(req.user.role  !== "organiser"){
+            return res.status(403).json({
+                message:"Access denied"
+            })
+        };
+        next()
+ 
+}
