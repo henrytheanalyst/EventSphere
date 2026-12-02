@@ -1,6 +1,7 @@
+import Landing from "./Components/landing.jsx";
 function App(){
   return(
-    <h1>hello world</h1>
+   <Landing/>
   )
 }
 export default App;

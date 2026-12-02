@@ -1,0 +1,88 @@
+.landing{
+    font: inherit;
+    background: url("https://images.squarespace-cdn.com/content/v1/5a047ad97131a5ee75b04fd4/1708707128010-Y1W5YSOGREACUVJTLYFD/image-asset.jpeg");
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+}
+.form{
+    max-width: 500px;
+    width: 90%;
+    background: #ffffff;
+    padding: 10px;
+    border-radius: 5px;
+
+}
+.main-btns{
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background-color:#DDE5D9;
+    padding: 5px;
+    border-radius: 8px;
+}
+.main-btns button{
+    flex: 1;
+    padding: 16px;
+    cursor: pointer;
+    border-radius: 5px;
+    border: none;
+    background: #183D32;
+}
+h1{
+    font-size: 20px;
+    margin-top: 10px;
+}
+h2{
+    font-size: 34px;
+    margin: 10px 0 6px 0;
+}
+.subtitle{
+    margin-bottom: 6px;
+}
+.form-group{
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 10px;
+}
+.form-group label{
+    font-size: 19px;
+    font-weight: 500;
+}
+.form-group input{
+    padding: 16px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    border: 1px solid gray;
+    
+}
+.form-group input:focus{
+    outline: none;
+    border: 2px solid #088F8F;
+}
+.form-group input::placeholder{
+    font-size: 16px;
+    font-weight: 800;
+}
+button[type='submit']{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    gap: 10px;
+    width: 100%;
+    padding: 16px;
+    border-radius: 8px;
+    background-color: #F58973;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+button i{
+    font-size: 22px;
+}
