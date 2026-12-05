@@ -5,6 +5,7 @@
     background-size: cover;
     background-repeat: no-repeat;
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
     min-height: 100vh;
@@ -36,11 +37,11 @@
     font-weight: 600;
    
 }
-h1{
+.form h1{
     font-size: 20px;
     margin-top: 10px;
 }
-h2{
+.form h2{
     font-size: 34px;
     margin: 10px 0 6px 0;
 }
@@ -96,4 +97,20 @@ button i{
 .active-mode{
     background: #005A9C;
     color: #ffffff;
+}
+.msg{
+    margin-bottom: 10px;
+    max-width: 500px;
+    width: 90%;
+    padding: 10px;
+    border-radius: 10px;
+    text-align: center;
+    color: #ffffff;
+    font-weight: 700;
+}
+.msg.success{
+    background: #008080;
+}
+.msg.error{
+    background:#800000 ;
 }

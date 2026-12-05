@@ -1,23 +1,43 @@
 import { useState } from 'react';
+import axios from 'axios';
 import './landing.css'
 function Landing(){
     const [mode,setMode]=useState('signup');
     const [fullname,setFullName]=useState("");
     const [email,setEmail]=useState("");
     const [pass,setPass]=useState("");
-    function handleSubmit(e){
-        e.preventDefault();
-        console.log({
-            fullname,email,pass
-        });
-        
-        /*setFullName("");
+    const [msg,setMsg]=useState("");
+    const [msgType,setMsgType]=useState("")
+    async function handleSubmit(e){
+        e.preventDefault()        
+        setFullName("");
         setPass("");
         setEmail("")
-        */
+        if(mode === 'signup'){
+            const result=await axios.post(
+                "http://localhost:3000/eventsphere/api/signup",
+                {
+                    full_name:fullname,
+                    email:email,
+                    password:pass
+                }                
+            )
+    
+             setMsg(result.data.message);
+             setMsgType("success");
+             setMode("login")
+        }
+       
+        
+        
     }
     return(
         <section className="landing">
+            {msg && (
+                <div className={`msg ${msgType}`}>
+                    {msg}
+                </div>
+            )}
            <form action="" className="form" onSubmit={handleSubmit}>
             <div className="main-btns">
                 <button type="button" onClick={()=>setMode('signup')} className={mode === 'signup'?"active-mode":"btn"}>Sign up</button>
