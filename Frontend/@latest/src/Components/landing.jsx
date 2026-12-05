@@ -9,12 +9,13 @@ function Landing(){
     const [msg,setMsg]=useState("");
     const [msgType,setMsgType]=useState("")
     async function handleSubmit(e){
-        e.preventDefault()        
-        setFullName("");
-        setPass("");
-        setEmail("")
+        e.preventDefault()       
+        setMsg("");
+        setMsgType("") 
+       
+        try {       
         if(mode === 'signup'){
-            const result=await axios.post(
+            const response=await axios.post(
                 "http://localhost:3000/eventsphere/api/signup",
                 {
                     full_name:fullname,
@@ -23,12 +24,22 @@ function Landing(){
                 }                
             )
     
-             setMsg(result.data.message);
+             setMsg(response.data.message);
              setMsgType("success");
-             setMode("login")
+            setFullName("");
+            setPass("");
+            setEmail("")
+              setMode("login")
         }
+        } catch (error) {
+            setMsg(error.response?.data?.message || "We are currently experiencing a technical problem");
+            console.log(error.response);
+            
+            setMsgType("error")
+            
+        }
+      
        
-        
         
     }
     return(
