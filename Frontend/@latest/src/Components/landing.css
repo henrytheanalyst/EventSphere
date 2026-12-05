@@ -25,6 +25,7 @@
     background-color:#DDE5D9;
     padding: 5px;
     border-radius: 8px;
+   
 }
 .main-btns button{
     flex: 1;
@@ -32,7 +33,8 @@
     cursor: pointer;
     border-radius: 5px;
     border: none;
-    background: #183D32;
+    font-weight: 600;
+   
 }
 h1{
     font-size: 20px;
@@ -90,4 +92,8 @@ button[type='submit']:hover{
 }
 button i{
     font-size: 22px;
+}
+.active-mode{
+    background: #005A9C;
+    color: #ffffff;
 }

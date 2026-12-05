@@ -1,13 +1,27 @@
 import { useState } from 'react';
 import './landing.css'
 function Landing(){
-    const [mode,setMode]=useState('signup')
+    const [mode,setMode]=useState('signup');
+    const [fullname,setFullName]=useState("");
+    const [email,setEmail]=useState("");
+    const [pass,setPass]=useState("");
+    function handleSubmit(e){
+        e.preventDefault();
+        console.log({
+            fullname,email,pass
+        });
+        
+        /*setFullName("");
+        setPass("");
+        setEmail("")
+        */
+    }
     return(
         <section className="landing">
            <form action="" className="form" onSubmit={handleSubmit}>
             <div className="main-btns">
-                <button type="button" onClick={()=>setMode('signup')}>Sign up</button>
-                <button type="button" onClick={()=>setMode('login')}>Log in</button>
+                <button type="button" onClick={()=>setMode('signup')} className={mode === 'signup'?"active-mode":"btn"}>Sign up</button>
+                <button type="button" onClick={()=>setMode('login')} className={mode === 'login'?"active-mode":"btn"}>Log in</button>
             </div>
             <h1>YOUR NEXT CHAPTER STARTS HERE</h1>
             <h2>
@@ -24,6 +38,8 @@ function Landing(){
                      id="fullname"
                      placeholder="John Doe"
                      required 
+                     value={fullname}
+                     onChange={(e)=>setFullName(e.target.value)}
                 />
             </div>
             )}
@@ -35,6 +51,8 @@ function Landing(){
                     id="email"
                     required 
                     placeholder="you@example.com"
+                    value={email}
+                    onChange={(e)=>setEmail(e.target.value)}
                 />
             </div>
             <div className="form-group">
@@ -44,6 +62,8 @@ function Landing(){
                     id="password"
                     placeholder="Create a Password"
                     required
+                    value={pass}
+                    onChange={(e)=>setPass(e.target.value)}
                  />
             </div>
             <button type="submit">
