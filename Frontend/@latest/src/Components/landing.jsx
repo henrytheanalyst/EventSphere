@@ -12,32 +12,42 @@ function Landing(){
         e.preventDefault()       
         setMsg("");
         setMsgType("") 
-       
-        try {       
-        if(mode === 'signup'){
-            const response=await axios.post(
-                "http://localhost:3000/eventsphere/api/signup",
+    
+            try {
+                if(mode === 'signup'){
+                const response=await axios.post("http://localhost:3000/eventsphere/api/signup",
                 {
                     full_name:fullname,
                     email:email,
                     password:pass
                 }                
-            )
+                )
     
-             setMsg(response.data.message);
-             setMsgType("success");
-            setFullName("");
-            setPass("");
-            setEmail("")
-              setMode("login")
-        }
-        } catch (error) {
-            setMsg(error.response?.data?.message || "We are currently experiencing a technical problem");
-            console.log(error.response);
-            
+                setMsg(response.data.message);
+                setMsgType("success");
+                setFullName("");
+                setPass("");
+                setEmail("")
+                setMode("login")
+            }else{
+                const response=await axios.post(
+                    "http://localhost:3000/eventsphere/api/login",
+                    {
+                        email:email,
+                        password:pass
+                    }
+                )
+                localStorage.setItem("AuthToken",response.data.token);
+                setMsg(response.data.message);
+                setMsgType("success")
+                setEmail("");
+                setPass("")
+            }
+            } catch (error) {
+            setMsg(error.response?.data?.message || "We are currently experiencing a technical problem");            
             setMsgType("error")
-            
-        }
+            }
+        
       
        
         
@@ -91,7 +101,7 @@ function Landing(){
                 <input 
                     type="password"
                     id="password"
-                    placeholder="Create a Password"
+                    placeholder={mode === "signup"?"Create a Password":"Enter Password"}
                     required
                     value={pass}
                     onChange={(e)=>setPass(e.target.value)}
