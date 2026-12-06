@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import axios from 'axios';
 import './landing.css'
-function Landing(){
+function Landing({setIsLoggedIn}){
     const [mode,setMode]=useState('signup');
     const [fullname,setFullName]=useState("");
     const [email,setEmail]=useState("");
@@ -42,8 +42,12 @@ function Landing(){
                 setMsgType("success")
                 setEmail("");
                 setPass("")
+                setIsLoggedIn(true)
             }
             } catch (error) {
+                console.log("Login error",error);       
+                
+                
             setMsg(error.response?.data?.message || "We are currently experiencing a technical problem");            
             setMsgType("error")
             }
