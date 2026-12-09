@@ -6,7 +6,7 @@ function App(){
   return(
   <>
   {isLoggedIn ? (
-   <Attendee/>
+   <Attendee setIsLoggedIn={setIsLoggedIn}/>
   ):(<Landing 
     isLoggedIn={isLoggedIn}
     setIsLoggedIn={setIsLoggedIn}/>)}

@@ -1,8 +1,30 @@
 import { useState,useEffect } from 'react';
 import axios from 'axios';
 import './Attendee.css'
-function Attendee(){
-    const [events,setEvents]=useState([])
+function Attendee({setIsLogged}){
+    const [events,setEvents]=useState([]);
+
+    async function fetchEvents() {
+       try {
+         const token=localStorage.getItem("AuthToken");
+        const response=await axios.get(
+            "http://localhost:3000/eventsphere/api/getEvents",
+            {
+                headers:{
+                    Authorization:`Bearer ${token}`
+                }
+            }
+        )
+        setEvents(response.data.data)
+       } catch (error) {
+        console.error("Error fetching events :",error);
+        if(error.response?.status === 401){
+            localStorage.removeItem("AuthToken");
+            setIsLogged
+        }
+        
+       }
+    }
     return(
         <section className="main-area">
             <header>
