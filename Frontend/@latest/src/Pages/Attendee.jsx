@@ -54,73 +54,23 @@ function Attendee({setIsLoggedIn}){
                 </div>
                 
                 <div className="grid-area">
-                    <article>
-                        <div className="image-area">
-                              <img src="https://img.magnific.com/free-vector/technology-conference-flyer-template_1361-1613.jpg?semt=ais_hybrid&w=740&q=80" alt="tech conference" />
-                        </div>
-                      
+                    {events.map((event)=>(
+                        <article key={event.id}>
                         <h2 className="event-name">
-                            Tech Conference 2027
+                            {event.event_title}
                         </h2>
                         <h3 className="event-date">
                             <i className="ri-calendar-line"></i>
-                            March 15,2027
+                            {event.event_date}
+                        </h3>
+                        <h3 className='event-location'>
+                            📍{event.location}
                         </h3>
                         <p className="event-description">
-                            Join us for an exciting featuring discussions on innovation and software development
+                         {event.description}
                         </p>
-                    </article>
-
-                    <article>
-                        <div className="image-area">
-                              <img src="https://img.magnific.com/free-vector/technology-conference-flyer-template_1361-1613.jpg?semt=ais_hybrid&w=740&q=80" alt="tech conference" />
-                        </div>
-                      
-                        <h2 className="event-name">
-                            Tech Conference 2027
-                        </h2>
-                        <h3 className="event-date">
-                            <i className="ri-calendar-line"></i>
-                            March 15,2027
-                        </h3>
-                        <p className="event-description">
-                            Join us for an exciting featuring discussions on innovation and software development
-                        </p>
-                    </article>
-
-                    <article>
-                        <div className="image-area">
-                              <img src="https://img.magnific.com/free-vector/technology-conference-flyer-template_1361-1613.jpg?semt=ais_hybrid&w=740&q=80" alt="tech conference" />
-                        </div>
-                      
-                        <h2 className="event-name">
-                            Tech Conference 2027
-                        </h2>
-                        <h3 className="event-date">
-                            <i className="ri-calendar-line"></i>
-                            March 15,2027
-                        </h3>
-                        <p className="event-description">
-                            Join us for an exciting featuring discussions on innovation and software development
-                        </p>
-                    </article>
-
-                    <article>
-                        <div className="image-area">
-                              <img src="https://img.magnific.com/free-vector/technology-conference-flyer-template_1361-1613.jpg?semt=ais_hybrid&w=740&q=80" alt="tech conference" />
-                        </div>
-                      
-                        <h2 className="event-name">
-                            Tech Conference 2027
-                        </h2>
-                        <h3 className="event-date">
-                            <i className="ri-calendar-line"></i>
-                            March 15,2027
-                        </h3>
-                        <p className="event-description">
-                            Join us for an exciting featuring discussions on innovation and software development
-                        </p>
-                    </article>
+                        </article>
+                    ))}
 
                       
                 </div>
