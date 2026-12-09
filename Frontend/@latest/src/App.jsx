@@ -1,11 +1,12 @@
 import { useState } from "react";
 import Landing from "./Components/landing.jsx";
+import Attendee from "./Pages/Attendee.jsx";
 function App(){
-  const [isLoggedIn,setIsLoggedIn]=useState(false)
+  const [isLoggedIn,setIsLoggedIn]=useState(true)
   return(
   <>
   {isLoggedIn ? (
-    <h1>Welcome to EventSphere Dashboard</h1>
+   <Attendee/>
   ):(<Landing 
     isLoggedIn={isLoggedIn}
     setIsLoggedIn={setIsLoggedIn}/>)}
