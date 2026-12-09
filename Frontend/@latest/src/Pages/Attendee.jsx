@@ -3,6 +3,7 @@ import axios from 'axios';
 import './Attendee.css'
 function Attendee({setIsLoggedIn}){
     const [events,setEvents]=useState([]);
+    const [loading,setLoading]=useState(true)
 
     async function fetchEvents(){
        try {
@@ -23,6 +24,8 @@ function Attendee({setIsLoggedIn}){
             setIsLoggedIn(false)
         }
         
+       }finally{
+        setLoading(false)
        }
     }
 
@@ -54,14 +57,20 @@ function Attendee({setIsLoggedIn}){
                 </div>
                 
                 <div className="grid-area">
-                    {events.map((event)=>(
+                    {loading ? (
+                        <p>Loading events...</p>
+                    ):events.length === 0 ?(
+                        <p>No events available yet</p>
+                        ):(
+                            (
+                        events.map((event)=>(
                         <article key={event.id}>
                         <h2 className="event-name">
                             {event.event_title}
                         </h2>
                         <h3 className="event-date">
                             <i className="ri-calendar-line"></i>
-                            {event.event_date}
+                          {new Date(event.event_date).toLocaleDateString()}
                         </h3>
                         <h3 className='event-location'>
                             📍{event.location}
@@ -70,7 +79,9 @@ function Attendee({setIsLoggedIn}){
                          {event.description}
                         </p>
                         </article>
-                    ))}
+                    ))
+                    )
+                        )}
 
                       
                 </div>
