@@ -1,5 +1,8 @@
+import { useState,useEffect } from 'react';
+import axios from 'axios';
 import './Attendee.css'
 function Attendee(){
+    const [events,setEvents]=useState([])
     return(
         <section className="main-area">
             <header>
