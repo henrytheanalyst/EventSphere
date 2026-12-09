@@ -1,10 +1,10 @@
 import { useState,useEffect } from 'react';
 import axios from 'axios';
 import './Attendee.css'
-function Attendee({setIsLogged}){
+function Attendee({setIsLoggedIn}){
     const [events,setEvents]=useState([]);
 
-    async function fetchEvents() {
+    async function fetchEvents(){
        try {
          const token=localStorage.getItem("AuthToken");
         const response=await axios.get(
@@ -20,11 +20,15 @@ function Attendee({setIsLogged}){
         console.error("Error fetching events :",error);
         if(error.response?.status === 401){
             localStorage.removeItem("AuthToken");
-            setIsLogged
+            setIsLoggedIn(false)
         }
         
        }
     }
+
+    useEffect(()=>{
+        fetchEvents();
+    },[])
     return(
         <section className="main-area">
             <header>
