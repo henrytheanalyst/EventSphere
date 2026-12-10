@@ -66,6 +66,7 @@ export const getEvents=async(req,res)=>{
                     e.location,
                     e.capacity,
                     e.event_date,
+                    e.image_url,
                     u.full_name AS Organiser
                     FROM users u
                     JOIN events e

@@ -78,6 +78,9 @@ function Attendee({setIsLoggedIn}){
                             
                         filteredEvents.map((event)=>(
                         <article key={event.id}>
+                            <div className="image-area">
+                                <img src={event.image_url} alt={event.event_title} />
+                            </div>
                         <h2 className="event-name">
                             {event.event_title}
                         </h2>
