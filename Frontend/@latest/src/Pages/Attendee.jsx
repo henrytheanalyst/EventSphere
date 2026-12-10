@@ -43,6 +43,10 @@ function Attendee({setIsLoggedIn}){
     useEffect(()=>{      
         fetchEvents();
     },[])
+    function handleLogout(){
+        localStorage.removeItem("AuthToken");
+        setIsLoggedIn(false)
+    }
     return(
         <section className="main-area">
             <header>
@@ -51,7 +55,7 @@ function Attendee({setIsLoggedIn}){
                  <button type="button" className='myprofile'>
                     <i className="ri-user-line"></i>
                  </button>
-                    <button type="button">Logout</button>
+                    <button type="button" onClick={handleLogout}>Logout</button>
                 </div>
             </header>
 
