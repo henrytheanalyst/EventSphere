@@ -3,9 +3,11 @@ import axios from 'axios';
 import './Attendee.css'
 function Attendee({setIsLoggedIn}){
     const [events,setEvents]=useState([]);
-    const [loading,setLoading]=useState(true)
+    const [loading,setLoading]=useState(true);
+    const [searchTerm,setSearchTerm]=useState("");
+    const filteredEvents=events.filter((event)=>event.event_title.toLowerCase().includes(searchTerm.toLowerCase()))
 
-    async function fetchEvents(){
+    async function fetchEvents(){        
        try {
          const token=localStorage.getItem("AuthToken");
         const response=await axios.get(
@@ -16,9 +18,18 @@ function Attendee({setIsLoggedIn}){
                 }
             }
         )
+          console.log(response.data);
         setEvents(response.data.data)
+      
+        
+        
+        
        } catch (error) {
         console.error("Error fetching events :",error);
+        console.error("Response status",error.response?.status);
+        console.error("Response data",error.response?.data);
+        
+        
         if(error.response?.status === 401){
             localStorage.removeItem("AuthToken");
             setIsLoggedIn(false)
@@ -29,7 +40,7 @@ function Attendee({setIsLoggedIn}){
        }
     }
 
-    useEffect(()=>{
+    useEffect(()=>{      
         fetchEvents();
     },[])
     return(
@@ -53,6 +64,8 @@ function Attendee({setIsLoggedIn}){
                 <input 
                     type="text" 
                     placeholder="Search Event Name..."
+                    value={searchTerm}
+                    onChange={(e)=>setSearchTerm(e.target.value)}
                 />
                 </div>
                 
@@ -61,9 +74,9 @@ function Attendee({setIsLoggedIn}){
                         <p>Loading events...</p>
                     ):events.length === 0 ?(
                         <p>No events available yet</p>
-                        ):(
-                            (
-                        events.map((event)=>(
+                        ):filteredEvents.length === 0 ?(<p>No events match your search</p>):(
+                            
+                        filteredEvents.map((event)=>(
                         <article key={event.id}>
                         <h2 className="event-name">
                             {event.event_title}
@@ -80,7 +93,7 @@ function Attendee({setIsLoggedIn}){
                         </p>
                         </article>
                     ))
-                    )
+                    
                         )}
 
                       
